@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Threshold escape retroreflection and the uniqueness of Newton's law of universal gravitation"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/retroreflection-gravitation"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.24911919"
+keywords:
+  - "universal gravitation"
+  - "inverse-square law"
+  - "central-force inverse problem"
+  - "zero-energy escape threshold"
+  - "Abel integral equation"
+  - "Maclaurin curves"
+preferred-citation:
+  type: generic
+  title: "Threshold escape retroreflection and the uniqueness of Newton's law of universal gravitation"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  doi: "10.5281/zenodo.24911919"

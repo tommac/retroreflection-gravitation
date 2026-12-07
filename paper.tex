@@ -1,0 +1,687 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\spn}{span}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bfp}{\mathbf{p}}
+\newcommand{\bfq}{\mathbf{q}}
+\newcommand{\bfr}{\mathbf{r}}
+\newcommand{\bfc}{\mathbf{c}}
+\newcommand{\bfe}{\mathbf{e}}
+\newcommand{\bfF}{\mathbf{F}}
+\newcommand{\bfzero}{\mathbf{0}}
+\newcommand{\rhat}{\hat{\mathbf{r}}}
+\emergencystretch=1.5em
+
+\title[Threshold escape retroreflection and universal gravitation]{Threshold escape retroreflection and the uniqueness of Newton's law of universal gravitation}
+\author{Tom Maciejewski}
+\address{Independent researcher, New Jersey, USA}
+\email{tommaciejewski4@gmail.com}
+\subjclass[2020]{70F05, 70F15, 34A55, 45E10}
+\keywords{universal gravitation, inverse-square law, central-force inverse problem,
+zero-energy escape threshold, Abel integral equation, Maclaurin curves}
+
+\begin{document}
+
+\begin{abstract}
+Classical uniqueness theorems for central forces, notably Bertrand's closed-orbit theorem
+(1873) and Gurzadyan's exterior spherical-shell theorem (1985), do not isolate Newtonian
+gravitation uniquely, admitting an extraneous Hookean oscillator branch $F \propto r$;
+conversely, Gauss's divergence law and Newton's interior shell theorem yield
+$F \propto r^{1-d}$ and give $r^{-2}$ only in spatial dimension $d = 3$. We establish an exact,
+dimension-independent ($d \ge 2$) dynamical rigidity theorem at the zero-energy escape
+threshold $E = 0$ that simultaneously derives the bilinear mass coupling $G m_1 m_2$ and the
+inverse-square law $1/r^2$ without perturbative expansions, power-law ans\"atze, shell
+integrations, Laplace--Runge--Lenz invariants, or closed-orbit hypotheses. For any continuous,
+radially locally Lipschitz attractive two-body central force $F(m_1, m_2, r)$ in $\mathbb{R}^d$
+($d \ge 2$) obeying action--reaction and the weak equivalence principle, we prove via
+Intermediate Value and Picard--Lindel\"of monotonicity arguments coupled with a finite-interval
+Abel integral inversion that every tangential zero-energy launch escapes to infinity along a
+retroreflecting trajectory, $\hat{\mathbf{r}}(+\infty) = \hat{\mathbf{r}}(-\infty)$, with fixed
+self-intersection count $k - 1$ ($k \in \mathbb{Z}_{\ge 1}$) if and only if
+$F(m_1, m_2, r) = G m_1 m_2 / r^{3 - 1/k}$, with Maclaurin trajectories
+$r(\theta) = r_0 \sec^{2k}(\theta / 2k)$. In particular, simple threshold retroreflection ($k = 1$) uniquely forces Newton's law
+$F(m_1, m_2, r) = G m_1 m_2 / r^2$. Explicit analytic counterexamples establish the
+independence of each axiom.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In Book~I of the \emph{Principia}~\cite{Newton1687}, Newton deduced from Kepler's laws and the
+spherical shell theorems that two point masses $m_1, m_2 > 0$ separated by distance $r > 0$
+attract each other with magnitude
+\[
+  F(m_1, m_2, r) = G \frac{m_1 m_2}{r^2}.
+\]
+From the standpoint of mathematical physics, asking why universal gravitation takes this form
+means seeking minimal static or dynamical principles that uniquely force both the bilinear mass
+product $G m_1 m_2$ and the inverse-square exponent $-2$. Surprisingly, the two celebrated
+classical uniqueness theorems each leave a fundamental degeneracy unresolved:
+\begin{enumerate}
+\item \emph{Bounded-orbit closure (Bertrand's theorem).} Bertrand~\cite{Bertrand1873} proved in
+1873 (see also Arnold~\cite{Arnold1989} and Grandati, B\'erard, and M\'enas~\cite{Grandati2008})
+that among smooth attractive central potentials supporting circular orbits, every sufficiently
+near-circular bound orbit ($E < 0$) is closed if and only if either $F(r) = A / r^2$ or
+$F(r) = B r$. The isotropic Hookean oscillator $F(r) = B r$ survives every bound-orbit closure
+test---and likewise survives converses of Lambert's time-of-flight theorem~\cite{Albouy2019}---while
+all standard proofs require $C^3$ Taylor expansions around circular equilibria.
+\item \emph{Spherical shells and flux conservation.} Newton's interior shell theorem (zero force
+inside a hollow sphere) and Gauss's divergence law $\operatorname{div}\mathbf{g} = 0$ isolate
+$F(r) = A / r^2$ in $\R^3$, but depend crucially on the surface area $4\pi r^2$ of the
+two-sphere: in $\R^d$ ($d \ge 2$), Gauss's law gives $F(r) = A / r^{d-1}$~\cite{Wilkins1986}.
+Moreover, Gurzadyan~\cite{Gurzadyan1985} and Wilkins~\cite{Wilkins1986} showed that Newton's
+\emph{exterior} shell theorem (a spherical shell attracts exterior points as if concentrated at
+its center) admits the two-parameter family $F(r) = A / r^{d-1} + B r$, once again failing to
+eliminate Hooke's linear force.
+\end{enumerate}
+
+Other classical characterizations assume strong global velocity-space or positive-energy data:
+Hamilton's circular hodograph~\cite{Milnor1983} prescribes the curvature of the entire velocity
+curve, while Firsov's inverse scattering formula~\cite{Firsov1953} reconstructs a fixed
+potential at positive energy $E > 0$ from the full deflection profile $\Theta(b)$ across all
+impact parameters $b > 0$ under an \emph{a priori} monotonicity assumption on
+$r^2(1 - V(r)/E)$. At the zero-energy watershed $E = 0$ separating bound capture ($E < 0$) from
+hyperbolic scattering ($E > 0$), Maclaurin~\cite{Maclaurin1742} and recently
+Montgomery~\cite{Montgomery2023} studied the forward geometry of \emph{pre-assumed} homogeneous
+power-law potentials $V(r) = -\mu r^{-\alpha}$, showing that their $E = 0$ trajectories unroll
+into straight lines on a flat Jacobi--Maupertuis cone of angle $\pi(2 - \alpha)$.
+
+In this paper we solve the \emph{non-power-law inverse problem} at the escape threshold $E = 0$
+in arbitrary spatial dimension $d \ge 2$, assuming only minimal Picard--Lindel\"of regularity
+(continuous $F$, locally Lipschitz in $r$). Physically, launch a test body tangentially at
+initial separation $r_0 > 0$ with the exact threshold speed $v_0$ whose kinetic energy equals
+the finite work $U(m_1, m_2, r_0) := \int_{r_0}^\infty F(m_1, m_2, s)\,ds$ required to reach
+spatial infinity ($E = 0$). Under Newtonian gravitation, the resulting orbit is a Kepler
+parabola with pericenter $r_0$: the body escapes to infinity without ever crossing its past
+path, and its asymptotic outgoing unit direction $\rhat(+\infty) := \lim_{t\to+\infty}
+\bfr(t)/|\bfr(t)|$ equals its asymptotic incoming unit direction $\rhat(-\infty) :=
+\lim_{t\to-\infty} \bfr(t)/|\bfr(t)|$ (meaning its asymptotic velocity reverses by $180^\circ$,
+$\hat{\mathbf{v}}(+\infty) = -\hat{\mathbf{v}}(-\infty)$, i.e.\ \emph{exact retroreflection}).
+We prove that this single threshold phenomenon uniquely forces $F = G m_1 m_2 / r^2$ in every
+dimension $d \ge 2$, and that relaxing injectivity to a fixed finite number $k - 1$ of
+self-intersections uncovers a discrete quantized hierarchy of force laws $r^{-(3 - 1/k)}$.
+
+\begin{theorem}[Threshold escape retroreflection rigidity of universal gravitation]\label{thm:main}
+Let $d \ge 2$, and consider an isolated two-body system in $\R^d$ with positions
+$\bfq_1, \bfq_2 \in \R^d$ ($\bfq_1 \neq \bfq_2$), masses $m_1, m_2 > 0$, relative separation
+$\bfr := \bfq_2 - \bfq_1$, reduced mass $\mu := m_1 m_2 / (m_1 + m_2)$, and attractive central
+force
+\[
+  \bfF_{1 \leftarrow 2}(m_1, m_2; \bfq_1, \bfq_2)
+  = F\bigl(m_1, m_2, |\bfq_2 - \bfq_1|\bigr)\,\frac{\bfq_2 - \bfq_1}{|\bfq_2 - \bfq_1|},
+\]
+where $F: (0, \infty)^3 \to (0, \infty)$ is continuous and $r \mapsto F(m_1, m_2, r)$ is
+locally Lipschitz on $(0, \infty)$ for each $(m_1, m_2) \in (0, \infty)^2$. Suppose the dynamics
+$m_1 \ddot{\bfq}_1 = \bfF_{1 \leftarrow 2}$, $m_2 \ddot{\bfq}_2 = \bfF_{2 \leftarrow 1}$ obey:
+\begin{enumerate}
+\item[\textup{(A1)}] \emph{Action--reaction:}
+$\bfF_{1 \leftarrow 2}(m_1, m_2; \bfq_1, \bfq_2)
++ \bfF_{2 \leftarrow 1}(m_2, m_1; \bfq_2, \bfq_1) = \bfzero$ for all $m_1, m_2 > 0$ and
+$\bfq_1 \neq \bfq_2$.
+\item[\textup{(A2)}] \emph{Weak equivalence principle:} For every $m_2, r > 0$, the gravitational
+acceleration magnitude $\frac{1}{m_1} F(m_1, m_2, r)$ of body~$1$ is independent of $m_1 > 0$.
+\item[\textup{(A3)}] \emph{Threshold escape and simple retroreflection:} For all $m_1, m_2, r > 0$,
+the escape work $U(m_1, m_2, r) := \int_r^\infty F(m_1, m_2, s)\,ds$ is finite; moreover, for
+every $r_0 > 0$ and every orthonormal pair $\bfe_1, \bfe_2 \in \R^d$, the maximal solution
+$\bfr: (T_-, T_+) \to \R^d \setminus \{\bfzero\}$ of $\mu \ddot{\bfr} = -F(m_1, m_2, |\bfr|)\,
+\bfr / |\bfr|$ with tangential zero-energy initial data
+\begin{equation}\label{eq:ivp_data}
+  \bfr(0) = r_0 \bfe_1, \qquad
+  \dot{\bfr}(0) = \sqrt{\frac{2\,U(m_1, m_2, r_0)}{\mu}}\,\bfe_2
+\end{equation}
+escapes ($\lim_{t \to T_+^-} |\bfr(t)| = +\infty$), is injective ($t_1 \neq t_2 \implies
+\bfr(t_1) \neq \bfr(t_2)$), and retroreflects: both limits $\rhat(\pm\infty) :=
+\lim_{t \to \pm T_+} \bfr(t)/|\bfr(t)|$ exist in $S^{d-1}$ and satisfy
+$\rhat(+\infty) = \rhat(-\infty)$.
+\end{enumerate}
+Then $T_+ = +\infty$, and there exists a unique constant $G > 0$ such that for all
+$m_1, m_2, r > 0$,
+\begin{equation}\label{eq:newton}
+  F(m_1, m_2, r) = G \frac{m_1 m_2}{r^2}.
+\end{equation}
+
+More generally, fix an integer $k \ge 1$ and replace injectivity in~\textup{(A3)} by the
+requirement that the image of $\bfr$ have exactly $k - 1$ self-intersection points in $\R^d$.
+Then~\textup{(A1)}, \textup{(A2)}, and this generalized~\textup{(A3)} hold if and only if
+there exists $G > 0$ such that
+\begin{equation}\label{eq:maclaurin_law}
+  F(m_1, m_2, r) = G \frac{m_1 m_2}{r^{3 - 1/k}},
+\end{equation}
+whose threshold trajectories are the planar Maclaurin curves $r(\theta) = r_0 \sec^{2k}(\theta / 2k)$
+for $\theta \in (-k\pi, k\pi)$, with $\rhat(\pm\infty) = (-1)^k \bfe_1$ and $k - 1$ transverse
+double points along the symmetry axis at $(-1)^m r_0 \sec^{2k}(m\pi / 2k)\,\bfe_1$
+($m = 1, \dots, k - 1$).
+\end{theorem}
+
+Every hypothesis in Theorem~\ref{thm:main} is independent and indispensable.
+
+\begin{theorem}[Sharpness and independence of axioms]\label{thm:sharp}
+Each of the five conditions in Theorem~\ref{thm:main}---action--reaction~\textup{(A1)}, weak
+equivalence~\textup{(A2)}, finite escape, retroreflection, and injectivity ($k = 1$) in~\textup{(A3)}---can
+be violated individually while all remaining four hold:
+\begin{enumerate}
+\item \emph{Dropping~\textup{(A1)}:} $\bfF_{1 \leftarrow 2} := G m_1 m_2^2 r^{-2}\rhat$ and
+$\bfF_{2 \leftarrow 1} := -G m_2 m_1^2 r^{-2}\rhat$ satisfy~\textup{(A2)} and produce simple
+retroreflecting Kepler parabolas satisfying~\textup{(A3)} under the relative equation
+$\ddot{\bfr} = -G(m_1^2 + m_2^2)r^{-2}\rhat$, yet violate momentum conservation and $m_1 m_2$
+bilinearity.
+\item \emph{Dropping~\textup{(A2)}:} $F(m_1, m_2, r) := G(m_1 + m_2)/r^2$ satisfies~\textup{(A1)}
+and~\textup{(A3)}, yet $\frac{1}{m_1}F = G(1 + m_2 / m_1)/r^2$ depends on $m_1$.
+\item \emph{Dropping finite escape in~\textup{(A3)} (Hooke's trap):} $F(m_1, m_2, r) := B m_1 m_2 r$
+($B > 0$) satisfies~\textup{(A1)}, \textup{(A2)}, Bertrand's theorem, and Gurzadyan's exterior
+shell theorem, yet $\int_r^\infty B m_1 m_2 s\,ds = +\infty$ and every trajectory is a bounded
+ellipse.
+\item \emph{Dropping retroreflection in~\textup{(A3)}:} $F(m_1, m_2, r) := G m_1 m_2 / r^{3/2}$
+satisfies~\textup{(A1)}, \textup{(A2)}, finite escape, and injectivity, yet sweeps total angle
+$\Delta\theta = 4\pi/3$, with $\rhat(\pm\infty) = -\frac{1}{2}\bfe_1 \pm \frac{\sqrt{3}}{2}\bfe_2$
+($\rhat(+\infty) \neq \rhat(-\infty)$).
+\item \emph{Dropping injectivity in~\textup{(A3)}:} $F(m_1, m_2, r) := G m_1 m_2 / r^{5/2}$
+($k = 2$) satisfies~\textup{(A1)}, \textup{(A2)}, finite escape, and exact retroreflection
+$\rhat(+\infty) = \rhat(-\infty) = +\bfe_1$, yet self-intersects once at $-4 r_0 \bfe_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llccccc}
+\toprule
+Force law $F(m_1, m_2, r)$ & Orbit at $E = 0$ & (A1) & (A2) & Escape & Retrorefl. & Simple \\
+\midrule
+$G m_1 m_2 / r^2$ ($k = 1$) & Kepler parabola & Yes & Yes & Yes & Yes & \textbf{Yes} \\
+$G m_1 m_2^2 / r^2$ & Kepler parabola & No & Yes & Yes & Yes & Yes \\
+$G(m_1 + m_2) / r^2$ & Kepler parabola & Yes & No & Yes & Yes & Yes \\
+$B m_1 m_2 r$ (Hooke) & Bounded ellipse & Yes & Yes & No & --- & --- \\
+$G m_1 m_2 / r^{3/2}$ & Open curve ($\Delta\theta = 4\pi/3$) & Yes & Yes & Yes & No & Yes \\
+$G m_1 m_2 / r^{5/2}$ ($k = 2$) & One-loop Maclaurin & Yes & Yes & Yes & Yes & No \\
+\bottomrule
+\end{tabular}
+\caption{Independence of the axioms in Theorem~\ref{thm:main}, proved in Theorem~\ref{thm:sharp}.}
+\label{tab:sharp}
+\end{table}
+
+\begin{remark}[Non-circularity, monotonicity, and dimensional dichotomy]\label{rem:dichotomy}
+Three analytical points distinguish Theorem~\ref{thm:main} from classical inverse-scattering
+and shell arguments:
+\begin{enumerate}
+\item No smoothness or measurability in $(m_1, m_2)$ is needed to derive $m_1 m_2$ bilinearity,
+and in $r$ we assume only local Lipschitz continuity---not $C^3$ differentiability, analyticity,
+or asymptotic power-law behavior as $r \to 0^+$ or $r \to \infty$.
+\item Unlike Firsov's inversion~\cite{Firsov1953}, we \emph{do not assume} that the effective
+threshold function $W(r) := r^2 \int_r^\infty \phi(s)\,ds$ is monotone or satisfies $W(0^+) = 0$
+and $W(+\infty) = +\infty$: strict positivity $W'(r) > 0$ on $(0, \infty)$ is proved from escape
+via the Intermediate Value Theorem and Picard--Lindel\"of circular-orbit exclusion
+(Lemma~\ref{lem:monotone}), while $W(+\infty) = +\infty$ and $W(0^+) = 0$ are deduced directly
+from the integral equation (Lemma~\ref{lem:abel}).
+\item In dimension $d \neq 3$, Theorem~\ref{thm:main} cleanly separates field-theoretic flux
+laws ($F \propto r^{1-d}$) from two-body orbital dynamics ($F \propto r^{-2}$ for every
+$d \ge 2$): in $d = 4$, the harmonic Green's force $G m_1 m_2 / r^3$ lies at the $k \to \infty$
+accumulation boundary of~\eqref{eq:maclaurin_law}, where $W(r)$ becomes constant and tangential
+$E = 0$ launches are trapped on circular orbits (Remark~\ref{rem:cotes}).
+\end{enumerate}
+\end{remark}
+
+\section{Bilinear mass coupling and planar reduction in $\R^d$}\label{sec:reduction}
+
+We begin by factoring the mass dependence and reducing the $\R^d$ initial-value problem to an
+exact time-reversible planar system on $(-\infty, +\infty)$.
+
+\begin{lemma}[Bilinear mass factorization]\label{lem:mass}
+Let $F: (0, \infty)^3 \to (0, \infty)$ satisfy~\textup{(A1)} and~\textup{(A2)}. Then there
+exists a unique function $\phi: (0, \infty) \to (0, \infty)$ such that
+\[
+  F(m_1, m_2, r) = m_1 m_2 \phi(r) \qquad \text{for all } m_1, m_2, r > 0.
+\]
+If $r \mapsto F(1, 1, r)$ is locally Lipschitz on $(0, \infty)$, then so is $\phi$.
+\end{lemma}
+
+\begin{proof}
+Fix any $m_1, m_2, r > 0$ and choose $\bfq_1 = \bfzero$, $\bfq_2 = r\bfe_1$, so that
+$(\bfq_2 - \bfq_1)/|\bfq_2 - \bfq_1| = \bfe_1$ and $(\bfq_1 - \bfq_2)/|\bfq_1 - \bfq_2| = -\bfe_1$.
+Condition~(A1) gives $F(m_1, m_2, r)\bfe_1 + F(m_2, m_1, r)(-\bfe_1) = \bfzero$, whence
+$F(m_1, m_2, r) = F(m_2, m_1, r)$. By~(A2), $g(m_2, r) := \frac{1}{m_1}F(m_1, m_2, r)$ depends
+only on $(m_2, r)$, so $F(m_1, m_2, r) = m_1 g(m_2, r)$. Symmetry gives
+$m_1 g(m_2, r) = m_2 g(m_1, r)$ for all $m_1, m_2, r > 0$. Setting $m_2 = 1$ and putting
+$\phi(r) := g(1, r) = F(1, 1, r) > 0$, we obtain $g(m_1, r) = m_1 \phi(r)$ for every $m_1 > 0$,
+and thus $F(m_1, m_2, r) = m_1 m_2 \phi(r)$. Uniqueness is immediate from $\phi(r) = F(1, 1, r)$.
+\end{proof}
+
+By Lemma~\ref{lem:mass}, we may specialize without loss of generality to unit masses
+$m_1 = m_2 = 1$, for which $\mu = \frac{1}{2}$, $u(r) := U(1, 1, r) = \int_r^\infty \phi(s)\,ds
+\in (0, \infty)$ is $C^1$ on $(0, \infty)$ with $u'(r) = -\phi(r) < 0$ and
+$\lim_{r \to +\infty} u(r) = 0$, and the relative equation of motion on $\R^d \setminus \{\bfzero\}$
+is
+\begin{equation}\label{eq:rel_ode}
+  \ddot{\bfr} = -2\phi(|\bfr|)\,\frac{\bfr}{|\bfr|}, \qquad
+  \bfr(0) = r_0 \bfe_1, \qquad
+  \dot{\bfr}(0) = v_0 \bfe_2, \qquad v_0 := 2\sqrt{u(r_0)} > 0.
+\end{equation}
+
+\begin{lemma}[Planar confinement, global existence, and time-reflection symmetry]\label{lem:planar}
+Assume $\phi: (0, \infty) \to (0, \infty)$ is locally Lipschitz, $u(r) = \int_r^\infty \phi(s)\,ds
+< \infty$, and the maximal solution $\bfr: (T_-, T_+) \to \R^d \setminus \{\bfzero\}$
+of~\eqref{eq:rel_ode} satisfies $\lim_{t \to T_+^-} |\bfr(t)| = +\infty$. Then:
+\begin{enumerate}
+\item $\bfr(t) = x(t)\bfe_1 + y(t)\bfe_2 \in \Pi := \spn\{\bfe_1, \bfe_2\}$ for all
+$t \in (T_-, T_+)$;
+\item $T_+ = +\infty$ and $T_- = -\infty$;
+\item $x(-t) = x(t)$ and $y(-t) = -y(t)$ for all $t \in \R$, so $r(t) := |\bfr(t)|$ satisfies
+$r(-t) = r(t)$ and $\lim_{t \to -\infty} r(t) = +\infty$;
+\item $|\dot{\bfr}(t)|^2 = 4 u(r(t))$ and $x(t)\dot{y}(t) - y(t)\dot{x}(t) = h := 2 r_0 \sqrt{u(r_0)}
+> 0$ for all $t \in \R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $|\bfr| \mapsto |\bfr|$ and $\bfr \mapsto \bfr/|\bfr|$ are smooth on $\R^d \setminus
+\{\bfzero\}$ and $\phi$ is locally Lipschitz on $(0, \infty)$, the vector field on
+$(\R^d \setminus \{\bfzero\}) \times \R^d$ defined by~\eqref{eq:rel_ode} is locally Lipschitz.
+On the two-dimensional subspace $\Pi = \spn\{\bfe_1, \bfe_2\}$, the planar system
+$\ddot{x} = -2\phi(\ell)x/\ell$, $\ddot{y} = -2\phi(\ell)y/\ell$ ($\ell := \sqrt{x^2 + y^2}$)
+with initial data $(x(0), y(0), \dot{x}(0), \dot{y}(0)) = (r_0, 0, 0, v_0)$ embeds into
+$\R^d \setminus \{\bfzero\}$ as a solution with identical initial data; by Picard--Lindel\"of
+uniqueness of maximal solutions, $\bfr(t) = x(t)\bfe_1 + y(t)\bfe_2 \in \Pi$ for all
+$t \in (T_-, T_+)$, proving~(1).
+
+Next, define $\widetilde{\bfr}(t) := x(-t)\bfe_1 - y(-t)\bfe_2$ for $t \in (-T_+, -T_-)$. Then
+$|\widetilde{\bfr}(t)| = r(-t) > 0$, $\widetilde{\bfr}(0) = x(0)\bfe_1 - y(0)\bfe_2 = r_0\bfe_1$,
+$\dot{\widetilde{\bfr}}(0) = -\dot{x}(0)\bfe_1 + \dot{y}(0)\bfe_2 = v_0\bfe_2$, and
+\[
+  \ddot{\widetilde{\bfr}}(t) = \ddot{x}(-t)\bfe_1 - \ddot{y}(-t)\bfe_2
+  = -2\phi(r(-t))\frac{x(-t)\bfe_1 - y(-t)\bfe_2}{r(-t)}
+  = -2\phi(|\widetilde{\bfr}(t)|)\frac{\widetilde{\bfr}(t)}{|\widetilde{\bfr}(t)|}.
+\]
+By uniqueness of maximal solutions, $(-T_+, -T_-) = (T_-, T_+)$ (so $T_- = -T_+$) and
+$\widetilde{\bfr}(t) = \bfr(t)$, i.e.\ $x(-t) = x(t)$ and $y(-t) = -y(t)$ on $(-T_+, T_+)$.
+
+Along $\bfr(t)$, differentiate $E(t) := \frac{1}{4}|\dot{\bfr}(t)|^2 - u(r(t))$ and
+$h(t) := x(t)\dot{y}(t) - y(t)\dot{x}(t)$: using $\dot{r} = (x\dot{x} + y\dot{y})/r$ and
+$u'(r) = -\phi(r)$, we get $\dot{E}(t) = \frac{1}{2}\dot{\bfr}\cdot\ddot{\bfr} + \phi(r)\dot{r}
+= -\phi(r)(\bfr\cdot\dot{\bfr})/r + \phi(r)\dot{r} = 0$ and $\dot{h}(t) = x\ddot{y} - y\ddot{x} = 0$.
+Since $E(0) = \frac{1}{4}v_0^2 - u(r_0) = 0$ and $h(0) = r_0 v_0 = 2 r_0\sqrt{u(r_0)}$, both
+identities in~(4) hold on $(-T_+, T_+)$. Finally, suppose toward a contradiction that
+$T_+ < +\infty$. Since $\lim_{t \to T_+^-} r(t) = +\infty$ and $\lim_{r \to +\infty} u(r) = 0$,
+we have $\lim_{t \to T_+^-} |\dot{\bfr}(t)| = \lim_{t \to T_+^-} 2\sqrt{u(r(t))} = 0$. Hence
+$|\dot{\bfr}|$ is bounded by some constant $M$ on $[0, T_+)$, implying
+$r(t) \le r_0 + \int_0^t |\dot{\bfr}(s)|\,ds \le r_0 + M T_+ < +\infty$ on $[0, T_+)$,
+contradicting $\lim_{t \to T_+^-} r(t) = +\infty$. Thus $T_+ = +\infty$ and $T_- = -\infty$,
+completing~(2)--(4).
+\end{proof}
+
+\section{Strict monotonicity of $W(r)$ and half-sweep quantization}\label{sec:monotone}
+
+Introduce the effective threshold function $W: (0, \infty) \to (0, \infty)$ defined by
+\[
+  W(r) := r^2 u(r) = r^2 \int_r^\infty \phi(s)\,ds,
+\]
+which belongs to $C^1((0, \infty))$ with derivative $W'(r) = 2 r u(r) - r^2 \phi(r)$.
+
+\begin{lemma}[Strict monotonicity of $W$ and radial outwardness]\label{lem:monotone}
+Suppose $\phi: (0, \infty) \to (0, \infty)$ is locally Lipschitz, $u(r) < \infty$ for all $r > 0$,
+and for every $r_0 > 0$ the solution of~\eqref{eq:rel_ode} escapes ($\lim_{t \to +\infty} r(t)
+= +\infty$). Then:
+\begin{enumerate}
+\item $W'(r) > 0$ for every $r \in (0, \infty)$, so $W$ is strictly increasing on $(0, \infty)$;
+\item along the solution of~\eqref{eq:rel_ode}, $\dot{r}(t) = \frac{2}{r(t)}\sqrt{W(r(t)) - W(r_0)}
+> 0$ for all $t > 0$, and $r: [0, \infty) \to [r_0, \infty)$ is a strictly increasing bijection.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Using the identity $|\dot{\bfr}|^2 = \dot{r}^2 + (x\dot{y} - y\dot{x})^2 / r^2 = \dot{r}^2 + h^2 / r^2$
+together with $|\dot{\bfr}|^2 = 4 u(r)$ and $h^2 = 4 r_0^2 u(r_0) = 4 W(r_0)$ from
+Lemma~\ref{lem:planar}(4), we obtain along the trajectory launched at $r_0$:
+\begin{equation}\label{eq:radial_energy}
+  r(t)^2 \dot{r}(t)^2 = 4\bigl(W(r(t)) - W(r_0)\bigr) \qquad \text{for all } t \in \R.
+\end{equation}
+Fix any $r_0 > 0$ and any $r_1 > r_0$. Because $r: [0, \infty) \to (0, \infty)$ is continuous
+with $r(0) = r_0$ and $\lim_{t \to +\infty} r(t) = +\infty$, the Intermediate Value Theorem
+yields a time $t_1 > 0$ with $r(t_1) = r_1$. Evaluating~\eqref{eq:radial_energy} at $t = t_1$
+gives $4(W(r_1) - W(r_0)) = r_1^2 \dot{r}(t_1)^2 \ge 0$, so $W(r_1) \ge W(r_0)$. Since
+$0 < r_0 < r_1$ are arbitrary, $W$ is nondecreasing on $(0, \infty)$ and $W'(r_0) \ge 0$ for
+every $r_0 > 0$.
+
+Suppose toward a contradiction that $W'(r_0) = 0$ for some $r_0 > 0$. Then
+$2 r_0 u(r_0) = r_0^2 \phi(r_0)$, so $v_0^2 / r_0 = 4 u(r_0) / r_0 = 2\phi(r_0)$. Put
+$\omega_0 := v_0 / r_0 > 0$ and consider the uniform circular curve
+$\bfc(t) := r_0 \cos(\omega_0 t)\bfe_1 + r_0 \sin(\omega_0 t)\bfe_2$. One checks
+$|\bfc(t)| \equiv r_0$, $\bfc(0) = r_0\bfe_1 = \bfr(0)$, $\dot{\bfc}(0) = r_0 \omega_0 \bfe_2 =
+v_0 \bfe_2 = \dot{\bfr}(0)$, and
+\[
+  \ddot{\bfc}(t) = -\omega_0^2 \bfc(t) = -\frac{v_0^2}{r_0}\frac{\bfc(t)}{r_0}
+  = -2\phi(|\bfc(t)|)\,\frac{\bfc(t)}{|\bfc(t)|}.
+\]
+By Picard--Lindel\"of uniqueness, $\bfr(t) \equiv \bfc(t)$ for all $t \in \R$, whence
+$r(t) \equiv r_0$, contradicting $\lim_{t \to +\infty} r(t) = +\infty$. Thus $W'(r_0) > 0$ for
+all $r_0 > 0$, proving~(1).
+
+For~(2), differentiating $r(t)^2 = |\bfr(t)|^2$ twice gives $r\ddot{r} + \dot{r}^2 =
+|\dot{\bfr}|^2 + \bfr\cdot\ddot{\bfr} = 4u(r) - 2r\phi(r) = 2 W'(r)/r$. At $t = 0$, $\dot{r}(0) = 0$
+and $r_0 \ddot{r}(0) = 2 W'(r_0)/r_0 > 0$, so $\ddot{r}(0) > 0$. Hence there exists $\delta > 0$
+such that $\dot{r}(t) > 0$ and $r(t) > r_0$ for all $t \in (0, \delta]$. If $\dot{r}$ vanished
+at some positive time, let $t_* := \inf\{t > \delta : \dot{r}(t) = 0\} < \infty$; then $\dot{r} > 0$
+on $(0, t_*)$, so $r(t_*) > r(0) = r_0$, hence $W(r(t_*)) > W(r_0)$ by~(1), contradicting
+$0 = r(t_*)^2\dot{r}(t_*)^2 = 4(W(r(t_*)) - W(r_0))$. Therefore $\dot{r}(t) > 0$ for all $t > 0$,
+and taking positive square roots in~\eqref{eq:radial_energy} gives~(2).
+\end{proof}
+
+\begin{lemma}[Quantization of the half-sweep angle]\label{lem:quantize}
+Under the hypotheses of Lemma~\ref{lem:monotone}, let $\theta: \R \to \R$ be the unique
+continuous polar angle lift satisfying $\bfr(t) = r(t)\bigl(\cos\theta(t)\bfe_1 +
+\sin\theta(t)\bfe_2\bigr)$ and $\theta(0) = 0$. Suppose that for a fixed integer $k \ge 1$,
+every trajectory~\eqref{eq:rel_ode} ($r_0 > 0$) has finite limit $\rhat(\pm\infty)$ in $S^{d-1}$
+with $\rhat(+\infty) = \rhat(-\infty)$ and exactly $k - 1$ self-intersection points in $\R^d$.
+Then $\theta$ is odd, strictly increasing on $\R$, and
+\[
+  \Theta_+(r_0) := \lim_{t \to +\infty} \theta(t) = k\pi \qquad \text{for every } r_0 > 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Differentiating $(x, y) = r(\cos\theta, \sin\theta)$ in $h = x\dot{y} - y\dot{x}$ gives
+$\dot{\theta}(t) = h / r(t)^2 > 0$, so $\theta$ is $C^1$ and strictly increasing on $\R$. By
+Lemma~\ref{lem:planar}(3), $x(-t) = x(t)$ and $y(-t) = -y(t)$, so $\theta(-t) = -\theta(t)$ for
+all $t \in \R$. Thus $\Theta_+(r_0) := \lim_{t \to +\infty} \theta(t)$ exists in $(0, +\infty]$,
+with $\lim_{t \to -\infty} \theta(t) = -\Theta_+(r_0)$. If $\Theta_+(r_0) = +\infty$, then
+$\theta(t)$ would take all values $2\pi m$ and $(2m + 1)\pi$ ($m \in \Z_{\ge 1}$) as
+$t \to +\infty$, causing $\rhat(t) = \cos\theta(t)\bfe_1 + \sin\theta(t)\bfe_2$ to oscillate
+between $+\bfe_1$ and $-\bfe_1$ without converging in $S^{d-1}$, a contradiction. Hence
+$\Theta_+(r_0) < +\infty$.
+
+Hence $\rhat(+\infty) = \cos\Theta_+(r_0)\bfe_1 + \sin\Theta_+(r_0)\bfe_2$ and
+$\rhat(-\infty) = \cos\Theta_+(r_0)\bfe_1 - \sin\Theta_+(r_0)\bfe_2$. The retroreflection
+condition $\rhat(+\infty) = \rhat(-\infty)$ equates the $\bfe_2$-components
+$\sin\Theta_+(r_0) = -\sin\Theta_+(r_0)$, forcing $\sin\Theta_+(r_0) = 0$. Since
+$\Theta_+(r_0) > 0$, there exists an integer $N(r_0) \in \Z_{\ge 1}$ with
+$\Theta_+(r_0) = N(r_0)\pi$.
+
+We now count the self-intersection points $\{\bfp \in \R^d : \#\bfr^{-1}(\{\bfp\}) \ge 2\}$ of
+$\bfr$. Suppose $\bfr(t_1) = \bfr(t_2)$ with $t_1 < t_2$. Taking norms gives $r(t_1) = r(t_2)$.
+By Lemma~\ref{lem:planar}(3) and Lemma~\ref{lem:monotone}(2), $r(t) = r(|t|)$ is strictly
+increasing in $|t|$, so $r(t_1) = r(t_2)$ with $t_1 < t_2$ forces $t_1 = -t_2 < 0$. Setting
+$t := t_2 > 0$ ($t_1 = -t$), we have $\bfr(-t) = \bfr(t)$ if and only if
+$(\cos\theta(t), -\sin\theta(t)) = (\cos\theta(t), \sin\theta(t))$, which holds if and only if
+$\sin\theta(t) = 0$, i.e.\ $\theta(t) \in \pi\Z_{\ge 1}$. Because $\theta: (0, \infty) \to
+(0, N(r_0)\pi)$ is a strictly increasing bijection, there are exactly $N(r_0) - 1$ positive
+times $0 < \tau_1 < \cdots < \tau_{N(r_0)-1}$ where $\theta(\tau_m) = m\pi$ ($m = 1, \dots,
+N(r_0) - 1$). Moreover, since $r$ is strictly increasing on $(0, \infty)$, the radii
+$r(\tau_1) < \cdots < r(\tau_{N(r_0)-1})$ are strictly increasing, so the $N(r_0) - 1$ points
+$\bfp_m := \bfr(\pm\tau_m) = (-1)^m r(\tau_m)\bfe_1$ are pairwise distinct double points in
+$\R^d$! Equating this exact count $N(r_0) - 1$ to $k - 1$ forces $N(r_0) = k$ and
+$\Theta_+(r_0) = k\pi$ for every $r_0 > 0$.
+\end{proof}
+
+\section{Exact Abel integral inversion and proof of Theorem~\ref{thm:main}}\label{sec:abel}
+
+Substituting $r = r(t) \in (r_0, \infty)$ as the integration variable in
+$\Theta_+(r_0) = \int_0^\infty \dot{\theta}(t)\,dt$ via Lemma~\ref{lem:monotone}(2) and
+$\dot{\theta} / \dot{r} = \bigl(2\sqrt{W(r_0)} / r^2\bigr) / \bigl((2/r)\sqrt{W(r) - W(r_0)}\bigr)$
+transforms $\Theta_+(r_0) = k\pi$ into the nonlinear integral identity
+\begin{equation}\label{eq:theta_integral}
+  \sqrt{W(r_0)} \int_{r_0}^\infty \frac{dr}{r\sqrt{W(r) - W(r_0)}} = k\pi
+  \qquad \text{for all } r_0 > 0.
+\end{equation}
+
+\begin{lemma}[Boundary limits and Abel inversion of~\eqref{eq:theta_integral}]\label{lem:abel}
+Let $W \in C^1((0, \infty))$ be positive with $W'(r) > 0$ on $(0, \infty)$ satisfying~\eqref{eq:theta_integral}
+for some constant $k > 0$. Put $W_0 := \lim_{r \to 0^+} W(r) \in [0, \infty)$ and
+$W_\infty := \lim_{r \to +\infty} W(r) \in (W_0, +\infty]$. Then $W_0 = 0$, $W_\infty = +\infty$,
+and there exists a constant $c_0 > 0$ such that
+\[
+  W(r) = (r / c_0)^{1/k} \qquad \text{for all } r > 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Because $W: (0, \infty) \to (W_0, W_\infty)$ is $C^1$ with $W' > 0$, the Inverse Function
+Theorem gives a strictly increasing $C^1$ inverse $R: (W_0, W_\infty) \to (0, \infty)$ satisfying
+$\lim_{s \to W_0^+} R(s) = 0$ and $\lim_{s \to W_\infty^-} R(s) = +\infty$. Define the continuous
+positive function $\psi(s) := R'(s)/R(s) = \frac{d}{ds}\log R(s) > 0$ on $(W_0, W_\infty)$.
+Changing variables $r = R(s)$ ($dr/r = \psi(s)\,ds$) and writing $x := W(r_0) \in (W_0, W_\infty)$
+in~\eqref{eq:theta_integral} yields
+\begin{equation}\label{eq:abel_s}
+  \int_x^{W_\infty} \frac{\psi(s)}{\sqrt{s - x}}\,ds = \frac{k\pi}{\sqrt{x}}
+  \qquad \text{for all } x \in (W_0, W_\infty).
+\end{equation}
+Recall Euler's Beta integral: for any $0 \le a < b$, substituting $x = a + (b - a)\sin^2\vartheta$
+($\vartheta \in (0, \pi/2)$) gives
+\begin{equation}\label{eq:beta_pi}
+  \int_a^b \frac{dx}{\sqrt{(b - x)(x - a)}}
+  = \int_0^{\pi/2} \frac{2(b - a)\sin\vartheta\cos\vartheta\,d\vartheta}{(b - a)\sin\vartheta\cos\vartheta}
+  = \pi.
+\end{equation}
+
+\emph{Step 1: Proof that $W_\infty = +\infty$.} Suppose toward a contradiction that
+$W_\infty < +\infty$, and fix any $x_0 \in (W_0, W_\infty)$ (so $x_0 > 0$). Multiply~\eqref{eq:abel_s}
+by $(x - x_0)^{-1/2}$ and integrate $x$ over $(x_0, W_\infty)$. Since $\psi(s) > 0$, Tonelli's
+theorem for nonnegative measurable functions justifies interchanging the order of integration,
+and~\eqref{eq:beta_pi} with $(a, b) = (x_0, s)$ gives
+\begin{align*}
+  \pi \int_{x_0}^{W_\infty} \psi(s)\,ds
+  &= \int_{x_0}^{W_\infty} \psi(s) \Biggl(\int_{x_0}^s \frac{dx}{\sqrt{(s - x)(x - x_0)}}\Biggr) ds \\
+  &= \int_{x_0}^{W_\infty} \frac{k\pi}{\sqrt{x(x - x_0)}}\,dx
+   \le \frac{k\pi}{\sqrt{x_0}} \int_{x_0}^{W_\infty} \frac{dx}{\sqrt{x - x_0}}
+   = \frac{2 k \pi \sqrt{W_\infty - x_0}}{\sqrt{x_0}} < +\infty.
+\end{align*}
+On the other hand, for every $M \in (x_0, W_\infty)$, $\int_{x_0}^M \psi(s)\,ds = \log R(M) -
+\log R(x_0) \to +\infty$ as $M \to W_\infty^-$ because $\lim_{M \to W_\infty^-} R(M) = +\infty$.
+This contradiction proves $W_\infty = +\infty$.
+
+\emph{Step 2: Reciprocal finite-interval Abel inversion and $W_0 = 0$.} Put $T_0 := 1/W_0$ if
+$W_0 > 0$ and $T_0 := +\infty$ if $W_0 = 0$. For any $y \in (0, T_0)$, set $x := 1/y \in
+(W_0, \infty)$ in~\eqref{eq:abel_s} and substitute $s = 1/t$ ($t \in (0, y)$, $ds = -t^{-2}dt$,
+and $\sqrt{s - x} = (t y)^{-1/2}\sqrt{y - t}$). Defining the continuous positive function
+$g(t) := t^{-3/2}\psi(1/t)$ on $(0, T_0)$, identity~\eqref{eq:abel_s} simplifies to
+\[
+  \sqrt{y} \int_0^y \frac{t^{-3/2}\psi(1/t)}{\sqrt{y - t}}\,dt = k\pi\sqrt{y},
+  \qquad \text{i.e.} \qquad
+  \int_0^y \frac{g(t)}{\sqrt{y - t}}\,dt = k\pi \quad \text{for all } y \in (0, T_0).
+\]
+Fix any $z \in (0, T_0)$, multiply by $(z - y)^{-1/2}$, and integrate $y$ from $0$ to $z$. By
+Tonelli's theorem (valid since $g > 0$) and~\eqref{eq:beta_pi} with $(a, b) = (t, z)$,
+\[
+  \pi \int_0^z g(t)\,dt
+  = \int_0^z g(t)\Biggl(\int_t^z \frac{dy}{\sqrt{(z - y)(y - t)}}\Biggr) dt
+  = \int_0^z \frac{k\pi}{\sqrt{z - y}}\,dy
+  = 2 k \pi \sqrt{z}.
+\]
+Dividing by $\pi$ gives $\int_0^z g(t)\,dt = 2 k \sqrt{z}$ for all $z \in (0, T_0)$. Since $g$ is
+continuous on $(0, T_0)$, differentiating with respect to $z$ by the Fundamental Theorem of
+Calculus yields $g(t) = k t^{-1/2}$ for all $t \in (0, T_0)$. Unwinding $g(t) = t^{-3/2}\psi(1/t)$
+at $t = 1/s$ gives
+\[
+  \frac{d}{ds}\log R(s) = \psi(s) = s^{-3/2} g(1/s) = \frac{k}{s}
+  \qquad \text{for all } s \in (W_0, \infty).
+\]
+Integrating on $(W_0, \infty)$ gives $\log R(s) = k\log s + \log c_0$, i.e.\ $R(s) = c_0 s^k$ for
+some constant $c_0 > 0$. Passing to the limit $s \to W_0^+$ gives
+$0 = \lim_{s \to W_0^+} R(s) = c_0 W_0^k$; since $c_0 > 0$ and $k > 0$, this forces $W_0 = 0$.
+Inverting $r = R(s) = c_0 s^k$ on $(0, \infty)$ yields $W(r) = (r / c_0)^{1/k}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+$(\Longrightarrow)$ Assume~(A1), (A2), and the generalized~(A3) with $k - 1$ self-intersections
+($k \ge 1$; the simple case is $k = 1$). By Lemmas~\ref{lem:mass}--\ref{lem:abel},
+$F(m_1, m_2, r) = m_1 m_2 \phi(r)$ and $W(r) = r^2 u(r) = (r / c_0)^{1/k}$ for some $c_0 > 0$.
+Hence $u(r) = c_0^{-1/k} r^{-(2 - 1/k)}$, and differentiating $u'(r) = -\phi(r)$ yields
+\[
+  \phi(r) = \Bigl(2 - \frac{1}{k}\Bigr) c_0^{-1/k} r^{-(3 - 1/k)} = \frac{G}{r^{3 - 1/k}},
+  \qquad G := \Bigl(2 - \frac{1}{k}\Bigr) c_0^{-1/k} > 0,
+\]
+which gives~\eqref{eq:maclaurin_law} for general $k \ge 1$ and~\eqref{eq:newton} when $k = 1$.
+Uniqueness of $G$ is immediate from $G = r^{3 - 1/k} F(1, 1, r)$.
+
+$(\Longleftarrow)$ Conversely, let $F(m_1, m_2, r) = G m_1 m_2 / r^{3 - 1/k}$ with $G > 0$ and
+$k \in \Z_{\ge 1}$. Clearly~(A1) and~(A2) hold, and for any $m_1, m_2, r > 0$, setting
+$\alpha := 2 - 1/k \in [1, 2)$, the integral $U(m_1, m_2, r) = \frac{G m_1 m_2}{\alpha} r^{-\alpha}$
+converges. Put $\kappa := G(m_1 + m_2) > 0$, so $\mu\ddot{\bfr} = -F\rhat$ reads
+$\ddot{\bfr} = -\kappa r^{-(3 - 1/k)}\rhat$, with $v_0 = \sqrt{2\kappa / (\alpha r_0^\alpha)}$
+and $h = r_0 v_0 > 0$. Define the planar curve $\bfr(\theta) := r(\theta)(\cos\theta\,\bfe_1 +
+\sin\theta\,\bfe_2)$ for $\theta \in (-k\pi, k\pi)$ with Maclaurin radial profile
+\[
+  r(\theta) := r_0 \sec^{2k}\Bigl(\frac{\theta}{2k}\Bigr),
+  \qquad \text{so } \rho(\theta) := \frac{1}{r(\theta)} = \frac{1}{r_0}\cos^{2k}\Bigl(\frac{\theta}{2k}\Bigr),
+\]
+reparametrized in time by the strictly increasing diffeomorphism
+\[
+  t(\theta) := \frac{1}{h} \int_0^\theta r(\vartheta)^2\,d\vartheta
+  = \frac{r_0^2}{h} \int_0^\theta \sec^{4k}\Bigl(\frac{\vartheta}{2k}\Bigr)\,d\vartheta
+  \qquad \bigl(\theta \in (-k\pi, k\pi)\bigr).
+\]
+Since $\sec^{4k}(\vartheta / 2k) \ge (2k)^{-4k}(k\pi - |\vartheta|)^{-4k}$ near $\pm k\pi$ with
+$4k \ge 4 > 1$, we have $\lim_{\theta \to \pm k\pi} t(\theta) = \pm\infty$, so $t(\theta)$ maps
+$(-k\pi, k\pi)$ onto $(-\infty, +\infty)$, with $\lim_{t \to \pm\infty} r(t) = +\infty$. Using
+$\dot{\theta} = h / r^2 = h \rho^2$, Binet's radial acceleration identity gives
+$\ddot{\bfr} = -h^2 \rho^2\bigl(\frac{d^2\rho}{d\theta^2} + \rho\bigr)\rhat$. Differentiating $\rho(\theta) = r_0^{-1}\cos^{2k}(\theta / 2k)$ gives
+$\frac{d\rho}{d\theta} = -\frac{1}{r_0}\cos^{2k-1}\bigl(\frac{\theta}{2k}\bigr)\sin\bigl(\frac{\theta}{2k}\bigr)$,
+and differentiating once more yields
+\[
+  \frac{d^2\rho}{d\theta^2}
+  = \frac{2k - 1}{2k r_0}\cos^{2k - 2}\Bigl(\frac{\theta}{2k}\Bigr)\sin^2\Bigl(\frac{\theta}{2k}\Bigr)
+    - \frac{1}{2k r_0}\cos^{2k}\Bigl(\frac{\theta}{2k}\Bigr).
+\]
+Adding $\rho = \frac{1}{r_0}\cos^{2k}(\theta / 2k)$ and using $\sin^2(\theta/2k) = 1 - \cos^2(\theta/2k)$ gives
+\[
+  \frac{d^2\rho}{d\theta^2} + \rho
+  = \frac{2k - 1}{2k r_0}\cos^{2k - 2}\Bigl(\frac{\theta}{2k}\Bigr)
+  = \frac{\alpha}{2 r_0}\,(r_0 \rho)^{1 - 1/k}.
+\]
+Multiplying by $-h^2 \rho^2$ with $h^2 = 2\kappa r_0^{2 - \alpha} / \alpha =
+(2\kappa / \alpha) r_0^{1/k}$ gives
+\[
+  \ddot{\bfr} = -\frac{2\kappa}{\alpha} r_0^{1/k} \rho^2 \cdot \frac{\alpha}{2 r_0} r_0^{1 - 1/k} \rho^{1 - 1/k}\,\rhat
+              = -\kappa \rho^{3 - 1/k}\,\rhat = -\frac{\kappa}{r^{3 - 1/k}}\,\rhat,
+\]
+with $\bfr(0) = r_0\bfe_1$ and $\dot{\bfr}(0) = h r_0^{-1}\bfe_2 = v_0\bfe_2$. Finally, as
+$\theta \to \pm k\pi$, $\rhat(\pm\infty) = \cos(\pm k\pi)\bfe_1 + \sin(\pm k\pi)\bfe_2 =
+(-1)^k\bfe_1$, and as shown in Lemma~\ref{lem:quantize}, $\bfr$ has the exact $k - 1$ axial
+double points $(-1)^m r_0 \sec^{2k}(m\pi / 2k)\bfe_1$ ($m = 1, \dots, k - 1$).
+\end{proof}
+
+\section{Sharpness counterexamples and the $r^{-3}$ Cotes boundary}\label{sec:sharp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+(1) \emph{Dropping~\textup{(A1)}:} Fix $G > 0$ and define the two forces
+$\bfF_{1 \leftarrow 2} := G m_1 m_2^2 r^{-2}\rhat$ and
+$\bfF_{2 \leftarrow 1} := -G m_2 m_1^2 r^{-2}\rhat$. Because
+$\frac{1}{m_1}F(m_1, m_2, r) = G m_2^2 / r^2$ is independent of $m_1$, axiom~(A2) holds,
+whereas the sum $\bfF_{1 \leftarrow 2} + \bfF_{2 \leftarrow 1}$ equals
+$G m_1 m_2(m_2 - m_1)r^{-2}\rhat \neq \bfzero$ whenever $m_1 \neq m_2$. Under
+$m_1 \ddot{\bfq}_1 = \bfF_{1 \leftarrow 2}$ and $m_2 \ddot{\bfq}_2 = \bfF_{2 \leftarrow 1}$,
+the relative vector $\bfr = \bfq_2 - \bfq_1$ obeys
+$\ddot{\bfr} = -G(m_1^2 + m_2^2)r^{-2}\rhat$ (and under $\mu\ddot{\bfr} = -F\rhat$, one
+similarly has $\ddot{\bfr} = -G m_2(m_1 + m_2)r^{-2}\rhat$). In either case, the radial
+dependence is a pure inverse square $\tilde{\kappa} r^{-2}$, so by the $k = 1$ converse of
+Theorem~\ref{thm:main} every tangential threshold launch traces a simple retroreflecting
+Kepler parabola satisfying~(A3).
+
+(2) \emph{Dropping~\textup{(A2)}:} Let $F(m_1, m_2, r) := G(m_1 + m_2)/r^2$. Symmetry in
+$(m_1, m_2)$ gives~(A1), and $\mu\ddot{\bfr} = -G(m_1 + m_2)r^{-2}\rhat$ has pure $r^{-2}$
+radial profile so~(A3) holds, whereas $\frac{1}{m_1}F = G(1 + m_2 / m_1)/r^2$ depends on $m_1$.
+
+(3) \emph{Dropping finite escape in~\textup{(A3)}:} Let $F(m_1, m_2, r) := B m_1 m_2 r$ ($B > 0$).
+Both~(A1) and~(A2) hold, yet $\int_r^\infty B m_1 m_2 s\,ds = +\infty$ and $\ddot{\bfr} =
+-B(m_1 + m_2)\bfr$ has exclusively bounded periodic solutions $\bfr(t) = \cos(\omega t)\bfr(0)
++ \omega^{-1}\sin(\omega t)\dot{\bfr}(0)$ ($\omega = \sqrt{B(m_1 + m_2)}$), never escaping.
+
+(4) \emph{Dropping retroreflection in~\textup{(A3)}:} Let $F(m_1, m_2, r) := G m_1 m_2 / r^{3/2}$.
+Then~(A1) and~(A2) hold, $U(m_1, m_2, r) = 2 G m_1 m_2 r^{-1/2} < \infty$, and $W(r) =
+2 G r^{3/2}$ has $W'(r) = 3 G r^{1/2} > 0$. By Lemma~\ref{lem:monotone} and~\eqref{eq:theta_integral}
+(substituting $r = r_0 \sec^{4/3}\vartheta$, $\frac{dr}{r\sqrt{(r/r_0)^{3/2}-1}} = \frac{4}{3}\,d\vartheta$),
+every tangential $E = 0$ launch escapes to infinity along $r(\theta) = r_0\bigl(\sec\frac{3\theta}{4}\bigr)^{4/3}$
+for $\theta \in (-2\pi/3, 2\pi/3)$. Because $|\theta(t)| < 2\pi/3 < \pi$ for all $t \in \R$,
+$\theta(t)$ never hits $\pi\Z_{\ge 1}$, so $\bfr$ is injective; yet $\Theta_+(r_0) = 2\pi/3$,
+giving $\rhat(\pm\infty) = \cos(\pm 2\pi/3)\bfe_1 + \sin(\pm 2\pi/3)\bfe_2 = -\frac{1}{2}\bfe_1
+\pm \frac{\sqrt{3}}{2}\bfe_2$, which violates $\rhat(+\infty) = \rhat(-\infty)$.
+
+(5) \emph{Dropping injectivity in~\textup{(A3)}:} Taking $k = 2$ in Theorem~\ref{thm:main} gives
+$F(m_1, m_2, r) = G m_1 m_2 / r^{5/2}$, which satisfies~(A1), (A2), finite escape, and exact
+retroreflection $\rhat(+\infty) = \rhat(-\infty) = +\bfe_1$ along $r(\theta) = r_0\sec^4(\theta/4)$
+($\theta \in (-2\pi, 2\pi)$), but self-intersects at $\theta = \pm\pi$, where
+$\bfr(\pm\tau_1) = -r_0\sec^4(\pi/4)\bfe_1 = -4 r_0\bfe_1$.
+\end{proof}
+
+\begin{remark}[The inverse-cube $r^{-3}$ Cotes spiral boundary as $k \to \infty$]\label{rem:cotes}
+As the self-intersection index $k \to \infty$ in~\eqref{eq:maclaurin_law}, the force exponent
+$3 - 1/k$ increases toward the critical inverse-cube law $F(m_1, m_2, r) = G m_1 m_2 / r^3$
+(which is also the Gauss-flux gravitational law $r^{1-d}$ in spatial dimension $d = 4$). At
+$F = G m_1 m_2 / r^3$, the escape work is $U(1, 1, r) = \frac{1}{2}G r^{-2}$, so the threshold
+function $W(r) = r^2 u(r) \equiv \frac{1}{2}G$ is \emph{identically constant} ($W'(r) \equiv 0$)!
+Consequently, for \emph{every} $r_0 > 0$, the tangential zero-energy launch~\eqref{eq:ivp_data}
+has $v_0^2 / r_0 = 2\phi(r_0)$ and remains trapped forever on the circle $|\bfr(t)| \equiv r_0$,
+exhibiting the sharp collapse of threshold escape at exponent $3$.
+\end{remark}
+
+\begin{remark}[Ancillary verification]\label{rem:anc}
+All proofs in this paper are self-contained pen-and-paper arguments. As an independent check,
+the standalone Python~3 script \texttt{anc/verify.py} (standard library only), archived at
+\href{https://doi.org/10.5281/zenodo.24911919}{\nolinkurl{doi:10.5281/zenodo.24911919}} and
+\url{https://github.com/tommac/retroreflection-gravitation}, verifies Binet's equation and energy
+conservation over $\mathbb{Q}$ on the Maclaurin family $r(\theta) = r_0 \sec^{2k}(\theta / 2k)$,
+evaluates the Abel and Euler Beta integrals of Lemma~\ref{lem:abel}, and integrates the
+initial-value problem~\eqref{eq:ivp_data} numerically via Runge--Kutta integration to confirm
+escape, asymptotic angles, and exact self-intersection radii.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Albouy2019}
+A.~Albouy, Lambert's theorem: geometry or dynamics?, \emph{Celestial Mech. Dynam. Astronom.}
+\textbf{131} (2019), Art.~40, \href{https://doi.org/10.1007/s10569-019-9916-2}{\nolinkurl{doi:10.1007/s10569-019-9916-2}}.
+
+\bibitem{Arnold1989}
+V.~I. Arnold, \emph{Mathematical Methods of Classical Mechanics}, 2nd ed., Grad. Texts in Math.,
+Vol.~60, Springer, New York, 1989, \href{https://doi.org/10.1007/978-1-4757-2063-1}{\nolinkurl{doi:10.1007/978-1-4757-2063-1}}.
+
+\bibitem{Bertrand1873}
+J.~Bertrand, Th\'eor\`eme relatif au mouvement d'un point attir\'e vers un centre fixe,
+\emph{C. R. Acad. Sci. Paris} \textbf{77} (1873), 849--853.
+
+\bibitem{Firsov1953}
+O.~B. Firsov, Determination of the forces acting between atoms by means of an effective
+differential cross section of elastic scattering, \emph{Zh. Eksp. Teor. Fiz.} \textbf{24}
+(1953), 279--283.
+
+\bibitem{Grandati2008}
+Y.~Grandati, A.~B\'erard, and F.~M\'enas, Inverse problem and Bertrand's theorem,
+\emph{Amer. J. Phys.} \textbf{76} (2008), 782--787, \href{https://doi.org/10.1119/1.2899733}{\nolinkurl{doi:10.1119/1.2899733}}.
+
+\bibitem{Gurzadyan1985}
+V.~G. Gurzadyan, The cosmological constant in the McCrea--Milne cosmological scheme,
+\emph{The Observatory} \textbf{105} (1985), 42--43.
+
+\bibitem{Maclaurin1742}
+C.~Maclaurin, \emph{A Treatise of Fluxions}, T.~W. and T.~Ruddimans, Edinburgh, 1742.
+
+\bibitem{Milnor1983}
+J.~Milnor, On the geometry of the Kepler problem, \emph{Amer. Math. Monthly} \textbf{90} (1983),
+353--365, \href{https://doi.org/10.1080/00029890.1983.11971232}{\nolinkurl{doi:10.1080/00029890.1983.11971232}}.
+
+\bibitem{Montgomery2023}
+R.~Montgomery, The Kepler cone, Maclaurin duality and Jacobi--Maupertuis metrics, preprint,
+2023, \href{https://arxiv.org/abs/2312.08173}{arXiv:2312.08173}.
+
+\bibitem{Newton1687}
+I.~Newton, \emph{Philosophiae Naturalis Principia Mathematica}, Royal Society, London, 1687.
+
+\bibitem{Wilkins1986}
+D.~Wilkins, Gravitational fields and the cosmological constant in multidimensional Newtonian
+universes, \emph{Amer. J. Phys.} \textbf{54} (1986), 726--731, \href{https://doi.org/10.1119/1.14482}{\nolinkurl{doi:10.1119/1.14482}}.
+
+\end{thebibliography}
+
+\end{document}
