@@ -1,6 +1,6 @@
 $ python3 anc/verify.py
-[PASS] 1. Exact rational Binet and zero-energy identities on Maclaurin curves verified.
-[PASS] 2. Euler Beta and Abel kernel integrals verified to < 1e-12.
-[PASS] 3. RK4 threshold-escape trajectories, double points, and Cotes r^-3 trapping verified.
-[PASS] 4. Action-reaction and weak-equivalence counterexamples verified over Q.
+[PASS] 1. Symbolic differential-ring Binet & zero-energy identities in Q[c,s,r0^-1]/(c^2+s^2-1) verified (k=1..12).
+[PASS] 2. Euler Beta integral and non-constant finite-interval Abel inversion verified to < 1e-12.
+[PASS] 3. Sweep quadratures (< 1e-12), RK4 escape/directions/crossings/transversality, and Cotes trapping verified.
+[PASS] 4. Symbolic Q[G, m1, m2, r^-1] physical two-body relative acceleration & mass-law sharpness verified.
 ALL CHECKS PASSED.

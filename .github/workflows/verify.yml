@@ -11,5 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run standalone Python 3 verification suite
-        run: python3 anc/verify.py
+      - name: Run standalone Python 3 verification suite (host)
+        run: python3 -B anc/verify.py
+      - name: Offline read-only container replay (python:3.12.7-slim)
+        run: |
+          docker run --rm --network=none --cap-drop=ALL --read-only \
+            -v "$PWD":/workspace:ro -w /workspace \
+            python:3.12.7-slim python3 -B anc/verify.py
