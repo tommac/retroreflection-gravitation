@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "Threshold escape retroreflection and the uniqueness of Newton's law of universal gravitation"
-version: "2.0.0"
+title: "Threshold escape retroreflection and the conditional uniqueness of Newton's law of universal gravitation"
+version: "3.0.0"
 repository-code: "https://github.com/tommac/retroreflection-gravitation"
 license: CC-BY-4.0
 authors:
   - family-names: "Maciejewski"
     given-names: "Tom"
     orcid: "https://orcid.org/0009-0004-5702-5302"
-doi: "10.5281/zenodo.25181325"
+doi: "10.5281/zenodo.25206186"
 keywords:
   - "universal gravitation"
   - "inverse-square law"
@@ -18,11 +18,11 @@ keywords:
   - "Maclaurin curves"
 preferred-citation:
   type: generic
-  title: "Threshold escape retroreflection and the uniqueness of Newton's law of universal gravitation"
+  title: "Threshold escape retroreflection and the conditional uniqueness of Newton's law of universal gravitation"
   authors:
     - family-names: "Maciejewski"
       given-names: "Tom"
       orcid: "https://orcid.org/0009-0004-5702-5302"
   year: 2026
   notes: "Preprint"
-  doi: "10.5281/zenodo.25181325"
+  doi: "10.5281/zenodo.25206186"

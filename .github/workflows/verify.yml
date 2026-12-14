@@ -12,9 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run standalone Python 3 verification suite (host)
-        run: python3 -B anc/verify.py
-      - name: Offline read-only container replay (python:3.12.7-slim)
         run: |
+          echo "Commit: $(git rev-parse HEAD)"
+          python3 -B anc/verify.py
+      - name: Offline read-only container replay (python:3.12.7-slim pinned digest)
+        run: |
+          echo "Commit: $(git rev-parse HEAD)"
           docker run --rm --network=none --cap-drop=ALL --read-only \
             -v "$PWD":/workspace:ro -w /workspace \
-            python:3.12.7-slim python3 -B anc/verify.py
+            python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d \
+            python3 -B anc/verify.py

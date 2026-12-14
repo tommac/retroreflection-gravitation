@@ -1,6 +1,15 @@
 $ python3 anc/verify.py
+Environment: Python 3.14.6 on macOS-26.7.3-arm64-arm-64bit-Mach-O
 [PASS] 1. Symbolic differential-ring Binet & zero-energy identities in Q[c,s,r0^-1]/(c^2+s^2-1) verified (k=1..12).
-[PASS] 2. Euler Beta integral and non-constant finite-interval Abel inversion verified to < 1e-12.
-[PASS] 3. Sweep quadratures (< 1e-12), RK4 escape/directions/crossings/transversality, and Cotes trapping verified.
-[PASS] 4. Symbolic Q[G, m1, m2, r^-1] physical two-body relative acceleration & mass-law sharpness verified.
+[PASS] 2. Beta & Abel transforms: |Beta_err|=4.00e-15, |inner_err|=8.53e-14, |outer_err|=8.53e-14.
+  k=1 Newtonian (F~r^-2): r_end=1.00e+08, |sweep_err|=6.22e-15, asym_res=(2.00e-02,2.00e-03,2.00e-04), mac_res=['3.40e-09', '1.82e-10', '8.73e-11'], |dE|_max=['3.39e-13', '1.82e-14', '8.83e-15'], |dh|_abs=8.42e-14, |dh|_cond=1.49e-14
+  k=2 One-loop (F~r^-5/2): r_end=2.16e+05, |sweep_err|=3.55e-15, asym_res=(8.42e-01,3.98e-01,1.85e-01), mac_res=['6.04e-07', '4.63e-08', '1.78e-08'], |dE|_max=['3.23e-13', '2.48e-14', '1.08e-14'], |dh|_abs=7.57e-14, |dh|_cond=6.80e-15
+    crossing m=1: r_c=4.0000000000 (rel_err=7.45e-14), det_cart=0.2500000000, 2h*rdot/r=0.2500000000 (exact=0.2500000000)
+  k=3 Two-loop (F~r^-8/3): r_end=6.31e+04, |sweep_err|=5.33e-15, asym_res=(1.88e+00,1.38e+00,9.19e-01), mac_res=['1.42e-06', '7.73e-08', '4.48e-09'], |dE|_max=['2.55e-13', '1.39e-14', '5.66e-15'], |dh|_abs=2.20e-14, |dh|_cond=5.81e-15
+    crossing m=1: r_c=2.3703703704 (rel_err=9.37e-16), det_cart=0.4110237756, 2h*rdot/r=0.4110237756 (exact=0.4110237756)
+    crossing m=2: r_c=64.0000000000 (rel_err=3.89e-13), det_cart=0.0016914559, 2h*rdot/r=0.0016914559 (exact=0.0016914559)
+  Open non-retro (F~r^-3/2): r_end=1.00e+16, |sweep_err|=8.88e-16, asym_res=(1.33e-06,1.33e-09,1.32e-12), mac_res=['3.02e-13', '2.09e-15', '1.39e-14'], |dE|_max=['2.00e-13', '8.33e-15', '4.84e-15'], |dh|_abs=2.23e-03, |dh|_cond=4.56e-15
+  Cotes r^-3 bounded-time circle check (T=20.0): max|r(t)-r0| = 9.30e-13 (dt=5e-3), 5.29e-13 (dt=2.5e-3)
+[PASS] 3. Sweep quadratures, variable-step RK4 refinement, 2h*rdot/r crossing determinants, and Cotes T=20 check verified.
+[PASS] 4. Symbolic Q[G, m1, m2, m1', r^-1] checks for both mass-law counterexamples (Thm 2(1)-(2)) verified.
 ALL CHECKS PASSED.
